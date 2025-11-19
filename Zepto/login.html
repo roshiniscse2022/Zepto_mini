@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zepto Login</title>
+  <style>
+    /* ----------- Base Styles ----------- */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff6b81, #5b0380);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 40px;
+      font-weight: bold;
+      color: #5b0380;
+    }
+
+    .subtitle {
+      color: #555;
+      margin: 10px 0 20px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    .country-code {
+      font-weight: bold;
+      margin-right: 5px;
+    }
+
+    input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 16px;
+    }
+
+    .continue-btn {
+      display: inline-block;
+      background: #8e44ad;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    .continue-btn:hover {
+      background: #732d91;
+    }
+
+    .terms {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* ----------- OTP Modal Styles ----------- */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0s, opacity 0.3s ease-in-out;
+    }
+
+    .modal.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 320px;
+      text-align: center;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal input {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .close-btn {
+      background: #ccc;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="login-box">
+      <h1 class="logo">zepto</h1>
+      <p class="subtitle">Enter your mobile number</p>
+
+      <div class="input-group" id="phone-section">
+        <span class="country-code">+91</span>
+        <input id="phone" type="text" maxlength="10" placeholder="Enter your phone number">
+      </div>
+
+      <button class="continue-btn" id="continue-btn" onclick="verifyNumber()">Continue</button>
+
+      <p class="terms">
+        By continuing, you agree to our 
+        <a href="#">Terms & Conditions</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- OTP Modal -->
+  <div class="modal" id="otp-modal">
+    <div class="modal-content">
+      <h3>OTP Verification</h3>
+      <p>Enter the 6-digit OTP sent to your number</p>
+      <input id="otp" type="text" maxlength="6" placeholder="Enter OTP">
+      <button class="continue-btn" onclick="verifyOTP()">Verify OTP</button>
+      <button class="close-btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    function verifyNumber() {
+      const phone = document.getElementById('phone').value.trim();
+      const phonePattern = /^[6-9]\d{9}$/; // Indian 10-digit mobile number
+
+      if (!phonePattern.test(phone)) {
+        alert("Please enter a valid 10-digit Indian mobile number.");
+        return;
+      }
+
+      // Show OTP modal
+      document.getElementById('otp-modal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('otp-modal').classList.remove('show');
+    }
+
+    function verifyOTP() {
+      const otp = document.getElementById('otp').value.trim();
+
+      if (otp === "123456") {
+        alert("✅ OTP Verified Successfully!");
+        window.location.href = "home.html"; // Redirect
+      } else {
+        alert("❌ Invalid OTP. Please try again.");
+      }
+    }
+  </script>
+</body>
+</html>

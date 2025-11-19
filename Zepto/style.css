@@ -1,0 +1,95 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #5b0380; /* Zepto purple */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  color: #5b0380;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-transform: lowercase;
+}
+
+.subtitle {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background: #f2f2f2;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.country-code {
+  color: #5b0380;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+  font-size: 16px;
+}
+
+.continue-btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  background-color: #5b0380;
+  color: #fff;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.continue-btn:hover {
+  background-color: #7c07a8;
+}
+
+.terms {
+  font-size: 13px;
+  color: #666;
+  margin-top: 15px;
+}
+
+.terms a {
+  color: #5b0380;
+  text-decoration: none;
+  font-weight: 500;
+}

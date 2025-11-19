@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zepto Clone - Home</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #fafafa;
+    scroll-behavior: smooth;
+  }
+
+  .navbar {
+    background-color: #6c28c7;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .navbar .cart {
+    background-color: white;
+    color: #6c28c7;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .search-bar {
+    padding: 15px;
+    text-align: center;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .search-bar input {
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    outline: none;
+  }
+
+  .categories {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background-color: #fff;
+    padding: 10px;
+  }
+
+  .category {
+    background-color: #f1f1f1;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .category:hover {
+    background-color: #6c28c7;
+    color: white;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .product-card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    text-align: center;
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 8px;
+  }
+
+  .product-card h3 {
+    font-size: 15px;
+    margin: 10px 0 5px;
+  }
+
+  .product-card p {
+    color: #6c28c7;
+    font-weight: 600;
+  }
+
+  .add-to-cart {
+    background-color: #6c28c7;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  .cart-panel {
+    background-color: white;
+    padding: 20px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+  }
+
+  .cart-items {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+  }
+
+  .payment-btn {
+    background-color: #6c28c7;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 10px;
+    border-radius: 25px;
+    font-size: 16px;
+  }
+
+  #paymentSuccess {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .success-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    animation: popIn 0.4s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-box .tick {
+    font-size: 70px;
+    color: #28a745;
+  }
+
+  .success-box h2 {
+    color: #333;
+    margin-top: 20px;
+    font-size: 22px;
+  }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div>Zepto</div>
+  <div class="cart" onclick="toggleCart()">🛒 Cart: <span id="cartCount">0</span></div>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search for 'Milk'..." onkeyup="searchItems()">
+</div>
+
+<div class="categories">
+  <button class="category" onclick="filterCategory('all')">All</button>
+  <button class="category" onclick="filterCategory('vegetables')">Vegetables</button>
+  <button class="category" onclick="filterCategory('fruits')">Fruits</button>
+  <button class="category" onclick="filterCategory('dairy')">Dairy</button>
+  <button class="category" onclick="filterCategory('snacks')">Snacks</button>
+  <button class="category" onclick="filterCategory('beverages')">Beverages</button>
+</div>
+
+<div class="product-grid" id="productGrid">
+  <!-- 10 Vegetables -->
+  <div class="product-card" data-category="vegetables"><img src="image/tomato.jpg"><h3>Tomato</h3><p>₹30</p><button class="add-to-cart" onclick="addToCart('Tomato',30)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/onion.jpg"><h3>Onion</h3><p>₹40</p><button class="add-to-cart" onclick="addToCart('Onion',40)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/carrot.jpg"><h3>Carrot</h3><p>₹50</p><button class="add-to-cart" onclick="addToCart('Carrot',50)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/brinjal.jpg"><h3>Brinjal</h3><p>₹35</p><button class="add-to-cart" onclick="addToCart('Brinjal',35)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/broccoli.jpg"><h3>Broccoli</h3><p>₹75</p><button class="add-to-cart" onclick="addToCart('Broccoli',75)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/cucumber.jpg"><h3>Cucumber</h3><p>₹25</p><button class="add-to-cart" onclick="addToCart('Cucumber',25)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/potato.jpg"><h3>Potato</h3><p>₹30</p><button class="add-to-cart" onclick="addToCart('Potato',30)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/beetroot.jpg"><h3>Beetroot</h3><p>₹40</p><button class="add-to-cart" onclick="addToCart('Beetroot',40)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/ladyfinger.jpg"><h3>Lady Finger</h3><p>₹45</p><button class="add-to-cart" onclick="addToCart('Lady Finger',45)">Add</button></div>
+  <div class="product-card" data-category="vegetables"><img src="image/cauliflower.jpg"><h3>Cauliflower</h3><p>₹60</p><button class="add-to-cart" onclick="addToCart('Cauliflower',60)">Add</button></div>
+
+  <!-- 10 Fruits -->
+  <div class="product-card" data-category="fruits"><img src="image/apple.jpg"><h3>Apple</h3><p>₹90</p><button class="add-to-cart" onclick="addToCart('Apple',90)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/orange.jpg"><h3>Orange</h3><p>₹60</p><button class="add-to-cart" onclick="addToCart('Orange',60)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/banana.jpg"><h3>Banana</h3><p>₹40</p><button class="add-to-cart" onclick="addToCart('Banana',40)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/mango.jpg"><h3>Mango</h3><p>₹80</p><button class="add-to-cart" onclick="addToCart('Mango',80)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/grapes.jpg"><h3>Grapes</h3><p>₹70</p><button class="add-to-cart" onclick="addToCart('Grapes',70)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/pineapple.jpg"><h3>Pineapple</h3><p>₹85</p><button class="add-to-cart" onclick="addToCart('Pineapple',85)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/guava.jpg"><h3>Guava</h3><p>₹60</p><button class="add-to-cart" onclick="addToCart('Guava',60)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/pear.jpg"><h3>Pear</h3><p>₹70</p><button class="add-to-cart" onclick="addToCart('Pear',70)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/watermelon.jpg"><h3>Watermelon</h3><p>₹50</p><button class="add-to-cart" onclick="addToCart('Watermelon',50)">Add</button></div>
+  <div class="product-card" data-category="fruits"><img src="image/strawberry.jpg"><h3>Strawberry</h3><p>₹90</p><button class="add-to-cart" onclick="addToCart('Strawberry',90)">Add</button></div>
+
+  <!-- 10 Dairy -->
+  <div class="product-card" data-category="dairy"><img src="image/milk.jpg"><h3>Milk</h3><p>₹30</p><button class="add-to-cart" onclick="addToCart('Milk',30)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/curd.jpg"><h3>Curd</h3><p>₹40</p><button class="add-to-cart" onclick="addToCart('Curd',40)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/cheese.jpg"><h3>Cheese</h3><p>₹90</p><button class="add-to-cart" onclick="addToCart('Cheese',90)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/butter.jpg"><h3>Butter</h3><p>₹80</p><button class="add-to-cart" onclick="addToCart('Butter',80)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/icecream.jpg"><h3>Ice Cream</h3><p>₹50</p><button class="add-to-cart" onclick="addToCart('Ice Cream',50)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/panner.jpg"><h3>Paneer</h3><p>₹90</p><button class="add-to-cart" onclick="addToCart('Paneer',90)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/ghee.jpg"><h3>Ghee</h3><p>₹120</p><button class="add-to-cart" onclick="addToCart('Ghee',120)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/lassi.jpg"><h3>Lassi</h3><p>₹40</p><button class="add-to-cart" onclick="addToCart('Lassi',40)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/cream.jpg"><h3>Fresh Cream</h3><p>₹60</p><button class="add-to-cart" onclick="addToCart('Fresh Cream',60)">Add</button></div>
+  <div class="product-card" data-category="dairy"><img src="image/yogurt.jpg"><h3>Yogurt</h3><p>₹35</p><button class="add-to-cart" onclick="addToCart('Yogurt',35)">Add</button></div>
+
+  <!-- 10 Snacks -->
+  <div class="product-card" data-category="snacks"><img src="image/lays.jpg"><h3>Lays Chips</h3><p>₹25</p><button class="add-to-cart" onclick="addToCart('Lays Chips',25)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/cookies.jpg"><h3>Cookies</h3><p>₹50</p><button class="add-to-cart" onclick="addToCart('Cookies',50)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/muruku.jpg"><h3>Muruku</h3><p>₹40</p><button class="add-to-cart" onclick="addToCart('Muruku',40)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/chocolate.jpg"><h3>Chocolate</h3><p>₹80</p><button class="add-to-cart" onclick="addToCart('Chocolate',80)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/biscuit.jpg"><h3>Biscuits</h3><p>₹35</p><button class="add-to-cart" onclick="addToCart('Biscuits',35)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/mixture.jpg"><h3>Mixture</h3><p>₹45</p><button class="add-to-cart" onclick="addToCart('Mixture',45)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/chips.jpg"><h3>Banana Chips</h3><p>₹40</p><button class="add-to-cart" onclick="addToCart('Banana Chips',40)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/samosa.jpg"><h3>Samosa</h3><p>₹25</p><button class="add-to-cart" onclick="addToCart('Samosa',25)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/bread.jpg"><h3>Bread</h3><p>₹35</p><button class="add-to-cart" onclick="addToCart('Bread',35)">Add</button></div>
+  <div class="product-card" data-category="snacks"><img src="image/popcorn.jpg"><h3>Popcorn</h3><p>₹45</p><button class="add-to-cart" onclick="addToCart('Popcorn',45)">Add</button></div>
+
+  <!-- 10 Beverages -->
+  <div class="product-card" data-category="beverages"><img src="image/cola.jpg"><h3>Cola</h3><p>₹45</p><button class="add-to-cart" onclick="addToCart('Cola',45)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/sprite.jpg"><h3>Sprite</h3><p>₹45</p><button class="add-to-cart" onclick="addToCart('Sprite',45)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/fanta.jpg"><h3>Fanta</h3><p>₹45</p><button class="add-to-cart" onclick="addToCart('Fanta',45)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/pepsi.jpg"><h3>Pepsi</h3><p>₹45</p><button class="add-to-cart" onclick="addToCart('Pepsi',45)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/coffee.jpg"><h3>Cold Coffee</h3><p>₹60</p><button class="add-to-cart" onclick="addToCart('Cold Coffee',60)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/tea.jpg"><h3>Ice Tea</h3><p>₹55</p><button class="add-to-cart" onclick="addToCart('Ice Tea',55)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/energy.jpg"><h3>Energy Drink</h3><p>₹90</p><button class="add-to-cart" onclick="addToCart('Energy Drink',90)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/water.jpg"><h3>Mineral Water</h3><p>₹20</p><button class="add-to-cart" onclick="addToCart('Mineral Water',20)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/juice.jpg"><h3>Fruit Juice</h3><p>₹60</p><button class="add-to-cart" onclick="addToCart('Fruit Juice',60)">Add</button></div>
+  <div class="product-card" data-category="beverages"><img src="image/milkshake.jpg"><h3>Milkshake</h3><p>₹70</p><button class="add-to-cart" onclick="addToCart('Milkshake',70)">Add</button></div>
+</div>
+
+<div class="cart-panel" id="cartPanel" style="display:none;">
+  <h3>Your Cart</h3>
+  <div class="cart-items" id="cartItems"></div>
+  <h4>Total: ₹<span id="totalAmount">0</span></h4>
+  <button class="payment-btn" onclick="makePayment()">Proceed to Pay</button>
+</div>
+
+<div id="paymentSuccess">
+  <div class="success-box">
+    <div class="tick">✔</div>
+    <h2>Payment Successful!</h2>
+    <p>Thank you for shopping with us 💜</p>
+  </div>
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) { existing.quantity++; existing.price += price; }
+  else cart.push({ name, price, quantity: 1 });
+  total += price;
+  document.getElementById("cartCount").textContent = cart.reduce((a,b)=>a+b.quantity,0);
+  renderCart();
+}
+
+function toggleCart() {
+  const c = document.getElementById("cartPanel");
+  c.style.display = c.style.display==="none"?"block":"none";
+}
+
+function renderCart() {
+  const div = document.getElementById("cartItems");
+  div.innerHTML = "";
+  cart.forEach(i=>{
+    div.innerHTML += `<div class='cart-item'><span>${i.name} (x${i.quantity})</span><span>₹${i.price}</span></div>`;
+  });
+  document.getElementById("totalAmount").textContent = total;
+}
+
+function makePayment() {
+  if (!cart.length) { alert("Your cart is empty!"); return; }
+  document.getElementById("cartPanel").style.display="none";
+  const s = document.getElementById("paymentSuccess");
+  s.style.display="flex";
+  setTimeout(()=>{ s.style.display="none"; cart=[]; total=0; document.getElementById("cartCount").textContent=0; },2500);
+}
+
+function searchItems() {
+  const q = document.getElementById("searchInput").value.toLowerCase();
+  document.querySelectorAll(".product-card").forEach(c=>{
+    c.style.display = c.querySelector("h3").textContent.toLowerCase().includes(q)?"block":"none";
+  });
+}
+
+function filterCategory(cat) {
+  document.querySelectorAll(".product-card").forEach(c=>{
+    c.style.display = (cat==='all'||c.dataset.category===cat)?"block":"none";
+  });
+}
+</script>
+</body>
+</html>
